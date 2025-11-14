@@ -6,8 +6,6 @@ $heroesManager = new HeroesManager($db);
 $heroes = $heroesManager->findAllAlive();
 // Est-ce que POST['name'] existe
 if (isset($_POST['name'])) {
-  // Si oui, créer un HeroesManager avec la db
-
   // Appeler la methode add() du manager avec un Hero en argument
   $hero = new Hero($_POST['name']);
   $heroesManager->add($hero);

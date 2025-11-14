@@ -18,6 +18,25 @@ class HeroesManager {
     $hero->setId($id);
   }
 
+  function find($id) {
+    // Requete SQL pour récup lee héros dont j'ai l'id
+    $stmt = $this->db->prepare('SELECT * FROM heroes WHERE id = :id');
+    $stmt->execute(['id' => $id]);
+
+    // Execution de la requete et récupération des données dans $data
+    $data = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    // Instancier un Hero (créer un nouvel objet correspondant a une classe)
+    // avec les données de cet élément
+    $hero = new Hero($data['name'], $data['health_point']);
+
+    // Ajouter l'ID du héros récupéré
+    $hero->setId($data['id']);
+
+    // Retourner le heros
+    return $hero;
+  }
+
   // Récupérer tous les heros vivants
   function findAllAlive()
   {
@@ -47,5 +66,13 @@ class HeroesManager {
 
     // Retourner le tableau de heros
     return $heroes;
+  }
+
+  function update($hero) {
+    $stmt = $this->db->prepare('UPDATE heroes SET health_point = :healthPoints WHERE id = :id');
+    $stmt->execute([
+      'healthPoints' => $hero->getHealthPoints(),
+      'id' => $hero->getId()
+    ]);
   }
 }

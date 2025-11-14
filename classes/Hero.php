@@ -41,10 +41,22 @@ class Hero {
     $this->healthPoints = $healthPoints;
   }
 
-  function hit()
-  {
+  function isAlive() {
+    return $this->getHealthPoints() > 0;
+  }
 
+  function hit($monster)
+  {
+    // Récupérer les points de vie du monstre
+    $monsterHealth = $monster->getHealthPoints();
+
+    // Définir un chiffre random entre 0 et 50
+    $hit = rand(0, 50);
+
+    // Retirer les points de vie du monstre
+    $monster->setHealthPoints($monsterHealth - $hit);
+
+    // Retourner un log de l'action passée
+    return "{$this->getName()} a mis $hit dégats à {$monster->getName()}";
   }
 }
-
-$hero = new Hero('Arthur', 'Renaud');
